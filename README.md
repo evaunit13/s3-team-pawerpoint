@@ -1,6 +1,6 @@
 # s3-team-pawerpoint · Section 3
 CampusEats for IIUM: one app, every member's shop.
-Live: https://campuseats-2428591.web.app
+Live: https://s3-team-pawerpoint.web.app
 
 ## Members
 | Matric  | Role       | Shop                | Feature            | Branch          | Folder               |
@@ -10,10 +10,10 @@ Live: https://campuseats-2428591.web.app
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
-| Ratings | Students can't tell which stall is good | /shop/:id (stars) | reviews | Stale-While-Revalidate |
+| Filter by category | Students can quickly narrow menu items by category | /vendor/:id | vendors/{id}/menu | Stale-While-Revalidate |
 
 ## Run it
-1. git clone <repo URL> && cd s1-team-rahmah
+1. git clone https://github.com/evaunit13/s3-team-pawerpoint.git && cd s3-team-pawerpoint
 2. npm install
 3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
 4. npm run dev
@@ -22,7 +22,7 @@ Live: https://campuseats-2428591.web.app
 | Role    | Email                   |
 |---------|-------------------------|
 | Admin   | admin@test.com          |
-| Vendor  | vendor-2416464@test.com |
+| Vendor  | vendor@test.com |
 | Student | student@test.com        |
 
 ## Tech

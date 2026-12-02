@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isAdmin() {
+      return signedIn() && userRole() == 'admin';
+    }
+    function isVendorOwner(vendorId) {
+      return signedIn() && request.auth.uid == vendorId && userRole() == 'vendor';
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'student';
+      allow update: if isAdmin();
+    }
+
+    match /vendors/{vendorId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin() || isVendorOwner(vendorId);
+
+      match /menu/{itemId} {
+        allow read: if true;
+        allow create, update, delete: if isAdmin() || isVendorOwner(vendorId);
+      }
+    }
+
+    match /vendorApplications/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.status == 'Received';
+      allow read: if signedIn() && (
+        resource.data.studentUid == request.auth.uid ||
+        isVendorOwner(resource.data.vendorId) ||
+        isAdmin()
+      );
+      allow update: if signedIn() && (
+        (resource.data.studentUid == request.auth.uid && resource.data.status == 'Received') ||
+        isVendorOwner(resource.data.vendorId) ||
+        isAdmin()
+      );
+      allow delete: if signedIn() && (
+        (resource.data.studentUid == request.auth.uid && resource.data.status == 'Received') ||
+        isAdmin()
+      );
+    }
+  }
+}

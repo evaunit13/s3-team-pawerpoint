@@ -142,5 +142,86 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2414587-faiqs-kitchen",
+    "name": "Faiq's Kitchen",
+    "location": "Mahallah Ali, Block C",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2414587-item-1",
+        "name": "Nasi Lemak Ayam",
+        "description": "Coconut rice, fried chicken, sambal, egg and peanuts",
+        "price": 7.5,
+        "category": "Rice",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2414587-item-2",
+        "name": "Mee Goreng Mamak",
+        "description": "Fried yellow noodles with eggs and spices",
+        "price": 6.0,
+        "category": "Noodles",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2414587-item-3",
+        "name": "Teh Tarik",
+        "description": "Malaysian pulled milk tea",
+        "price": 2.5,
+        "category": "Drinks",
+        "popular": false,
+        "available": false
+      },
+      {
+        "id": "2414587-faiq-curry-puff",
+        "name": "Curry Puff",
+        "description": "Crispy pastry filled with curried potato",
+        "price": 2.0,
+        "category": "Snacks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2414587-faiq-fried-chicken",
+        "name": "Fried Chicken",
+        "description": "Crispy seasoned chicken pieces",
+        "price": 6.0,
+        "category": "Sides",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2414587-faiq-french-fries",
+        "name": "French Fries",
+        "description": "Golden fries served with tomato sauce",
+        "price": 4.0,
+        "category": "Snacks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2414587-faiq-orange-juice",
+        "name": "Orange Juice",
+        "description": "Chilled orange drink",
+        "price": 3.0,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2414587-faiq-cola",
+        "name": "Cola",
+        "description": "Chilled carbonated soft drink",
+        "price": 2.5,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      }
+    ]
   }
 ]

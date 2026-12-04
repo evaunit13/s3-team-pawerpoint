@@ -3,10 +3,11 @@ CampusEats for IIUM: one app, every member's shop.
 Live: https://s3-team-pawerpoint.web.app
 
 ## Members
-| Matric  | Role       | Shop                | Feature            | Branch          | Folder               |
-|---------|------------|---------------------|--------------------|-----------------|----------------------|
-| 2428591 | Setup lead | Kafe Mahallah IMAN  | Filter by category | feature-filter  | src/components/MenuList.jsx |
-| 2427845 | Member     | Richiamo Coffee IIUM | Surplus food share | feature-surplus | src/features/surplus |
+| Matric  | Role       | Shop                 | Feature            | Branch          | Folder                      |
+|---------|------------|----------------------|--------------------|-----------------|-----------------------------|
+| 2428591 | Setup lead | Kafe Mahallah IMAN   | Filter by category | feature-filter  | src/components/MenuList.jsx |
+| 2427845 | Member     | Richiamo Coffee IIUM | Surplus food share | feature-surplus | src/features/surplus        |
+| 2414587 | Member     | Faiq's Kitchen       | Shop & menu data   | main            | public/api/vendors.json     |
 
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
@@ -21,11 +22,11 @@ Live: https://s3-team-pawerpoint.web.app
 4. npm run dev
 
 ## Test accounts (for the demo; passwords shared privately)
-| Role    | Email                   |
-|---------|-------------------------|
-| Admin   | admin@test.com          |
-| Vendor  | vendor@test.com |
-| Student | student@test.com        |
+| Role    | Email                   |Password|
+|---------|-------------------------|--------|
+| Admin   | admin@test.com          | 123456 |
+| Vendor  | vendor@test.com         |        |
+| Student | student@test.com        |        |
 
 ## Tech
 React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)

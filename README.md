@@ -6,11 +6,13 @@ Live: https://s3-team-pawerpoint.web.app
 | Matric  | Role       | Shop                | Feature            | Branch          | Folder               |
 |---------|------------|---------------------|--------------------|-----------------|----------------------|
 | 2428591 | Setup lead | Kafe Mahallah IMAN  | Filter by category | feature-filter  | src/components/MenuList.jsx |
+| 2427845 | Member     | Richiamo Coffee IIUM | Surplus food share | feature-surplus | src/features/surplus |
 
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|
 | Filter by category | Students can quickly narrow menu items by category | /vendor/:id | vendors/{id}/menu | Stale-While-Revalidate |
+| Surplus food share | Lets vendors list leftover food before closing so asnaf and students can claim it free or cheap | /vendor/:id, /surplus | surplus | Stale-While-Revalidate |
 
 ## Run it
 1. git clone https://github.com/evaunit13/s3-team-pawerpoint.git && cd s3-team-pawerpoint

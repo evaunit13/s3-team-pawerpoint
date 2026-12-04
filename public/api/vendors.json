@@ -133,5 +133,68 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2427845-richiamo-coffee",
+    "name": "Richiamo Coffee IIUM",
+    "location": "Lot AHC 1-1, Azman Hashim Complex, IIUM Gombak",
+    "openHours": "8:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2427845-m1",
+        "name": "Caramello Latte (Iced)",
+        "description": "Iced espresso latte with caramel syrup and drizzle",
+        "price": 11.5,
+        "category": "Drinks",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2427845-m2",
+        "name": "Matcha Latte (Iced)",
+        "description": "Cold Japanese green tea latte with milk",
+        "price": 10.5,
+        "category": "Drinks",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2427845-m3",
+        "name": "Hot Americano",
+        "description": "Freshly brewed espresso with hot water",
+        "price": 7.5,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2427845-m4",
+        "name": "Nasi Lemak Ayam Rendang",
+        "description": "Coconut rice with chicken rendang, sambal, egg, and anchovies",
+        "price": 12.5,
+        "category": "Rice",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2427845-m5",
+        "name": "Spaghetti Carbonara",
+        "description": "Creamy chicken carbonara pasta with parmesan",
+        "price": 14.5,
+        "category": "Western",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2427845-m6",
+        "name": "Butter Croissant",
+        "description": "Flaky baked butter croissant served warm",
+        "price": 6.5,
+        "category": "Snacks",
+        "popular": false,
+        "available": true
+      }
+    ]
   }
 ]

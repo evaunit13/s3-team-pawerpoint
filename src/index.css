@@ -100,3 +100,17 @@ button.card:hover, a.card:hover { border-color: var(--green-light); }
 .order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+
+/* Feature: Surplus food share · owner 2427845 */
+.surplus-section { margin-top: 2rem; }
+.surplus-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.surplus-form { margin: 1rem 0 1.25rem; }
+.surplus-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+.surplus-form-row input { width: 100%; }
+.surplus-card { display: flex; flex-direction: column; gap: 0.4rem; }
+.surplus-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.surplus-free { background: #e3f7e8; color: #1b7a3a; }
+.surplus-shop-link { color: var(--green); font-weight: 600; text-decoration: none; }
+.surplus-shop-link:hover { text-decoration: underline; }
+.surplus-actions { display: flex; align-items: center; gap: 0.65rem; margin-top: auto; padding-top: 0.5rem; }
+.surplus-notice { background: #e3f7e8; color: #1b7a3a; padding: 0.55rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }

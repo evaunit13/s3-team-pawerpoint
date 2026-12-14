@@ -13,6 +13,9 @@ service cloud.firestore {
     function isVendorOwner(vendorId) {
       return signedIn() && request.auth.uid == vendorId && userRole() == 'vendor';
     }
+    function shopOwner(shopId) {
+      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
@@ -56,6 +59,36 @@ service cloud.firestore {
         (resource.data.studentUid == request.auth.uid && resource.data.status == 'Received') ||
         isAdmin()
       );
+    }
+
+    // ── Feature: Surplus food share · owner 2427845 ──
+    match /surplus/{surplusId} {
+      function isValidSurplusClaim() {
+        return resource.data.status == 'open'
+          && resource.data.quantityLeft > 0
+          && !(request.auth.uid in resource.data.claimedBy)
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['quantityLeft', 'status', 'claimedBy'])
+          && request.resource.data.quantityLeft == resource.data.quantityLeft - 1
+          && request.resource.data.claimedBy.size() == resource.data.claimedBy.size() + 1
+          && request.auth.uid in request.resource.data.claimedBy
+          && request.resource.data.status == (request.resource.data.quantityLeft == 0 ? 'claimed' : 'open');
+      }
+
+      allow read: if true;
+      allow create: if signedIn()
+        && (request.auth.uid == shopOwner(request.resource.data.shopId) || isAdmin())
+        && request.resource.data.quantityLeft > 0
+        && request.resource.data.status == 'open';
+      allow update: if signedIn()
+        && request.resource.data.shopId == resource.data.shopId
+        && (
+          request.auth.uid == shopOwner(resource.data.shopId)
+          || isAdmin()
+          || isValidSurplusClaim()
+        );
+      allow delete: if signedIn()
+        && (request.auth.uid == shopOwner(resource.data.shopId) || isAdmin());
     }
   }
 }

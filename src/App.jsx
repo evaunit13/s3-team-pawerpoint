@@ -17,6 +17,8 @@ const VendorDashboardPage = lazy(() => import('./pages/VendorDashboardPage.jsx')
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'))
 const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
+// Feature: Surplus food share · owner 2427845
+const SurplusPage = lazy(() => import('./features/surplus/SurplusPage.jsx'))
 
 function App() {
   return (
@@ -28,6 +30,7 @@ function App() {
               <Route element={<Layout />}>
                 <Route index element={<HomePage />} />
                 <Route path="vendor/:id" element={<VendorPage />} />
+                <Route path="surplus" element={<SurplusPage />} />
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
                 {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}

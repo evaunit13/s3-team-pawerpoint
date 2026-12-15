@@ -3,12 +3,14 @@ CampusEats for IIUM: one app, every member's shop.
 Live: https://s3-team-pawerpoint.web.app
 
 ## Members
-| Matric  | Role       | Shop                 | Feature            | Branch          | Folder                      |
-|---------|------------|----------------------|--------------------|-----------------|-----------------------------|
-| 2428591 | Setup lead | Kafe Mahallah IMAN   | Filter by category | feature-filter  | src/components/MenuList.jsx |
-| 2427845 | Member     | Richiamo Coffee IIUM | Surplus food share | feature-surplus | src/features/surplus        |
-| 2414587 | Member     | Faiq's Kitchen       | Shop & menu data   | main            | public/api/vendors.json     |
-| 2425961 | Member | Kafe Joe the Star | Vendor ratings & reviews | feature-reviews | src/features/reviews |
+| Matric  | Role       | Shop                 | Feature                  | Branch             | Folder                      |
+|---------|------------|----------------------|--------------------------|--------------------|-----------------------------|
+| 2428591 | Setup lead | Kafe Mahallah IMAN   | Filter by category       | feature-filter     | src/components/MenuList.jsx |
+| 2427845 | Member     | Richiamo Coffee IIUM | Surplus food share       | feature-surplus    | src/features/surplus        |
+| 2414587 | Member     | Faiq's Kitchen       | Shop & menu data         | main               | public/api/vendors.json     |
+| 2425961 | Member     | Kafe Joe the Star    | Vendor ratings & reviews | feature-reviews    | src/features/reviews        |
+| 2424487 | Member     | Ipan's Shop          | Favourites               | feature-favourites | src/features/favourites     |
+
 ## Features
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---------|----------------------------------|----------------|----------------|------------------|

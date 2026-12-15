@@ -4,6 +4,12 @@ import { subscribeToVendor, subscribeToMenu } from '../services/vendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
+import VendorReviews from '../features/reviews/VendorReviews.jsx'
+
+// Feature: Surplus food share · owner 2427845
+import ShopSurplusSection from '../features/surplus/ShopSurplusSection.jsx'
+
+
 function VendorPage() {
   const { id } = useParams()
   const [vendor, setVendor] = useState(null)
@@ -73,6 +79,11 @@ function VendorPage() {
       </div>
       <h3>Menu</h3>
       <MenuList items={menuWithVendor} />
+
+      <VendorReviews vendorId={id} />
+
+      <ShopSurplusSection vendor={vendor} />
+
     </section>
   )
 }

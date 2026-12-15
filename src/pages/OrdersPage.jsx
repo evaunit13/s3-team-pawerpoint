@@ -4,9 +4,11 @@ import { useAuth } from '../hooks/useAuth.js'
 import { subscribeToMyOrders } from '../services/orders.js'
 import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { FavouriteButton, useFavourites } from '../favourites'
 
 function OrdersPage() {
   const { user } = useAuth()
+  const { toggleFavourite, isFavourite } = useFavourites(user?.uid)
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -64,22 +66,45 @@ function OrdersPage() {
               <strong>{order.studentName}</strong>
             </p>
             <ul className="cart-list" style={{ margin: '0.75rem 0' }}>
-              {order.items.map((line) => (
-                <li
-                  key={line.itemId}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    padding: '0.35rem 0',
-                    borderBottom: '1px solid #eee',
-                  }}
-                >
-                  <span>
-                    {line.name} × {line.qty}
-                  </span>
-                  <span>RM {(line.price * line.qty).toFixed(2)}</span>
-                </li>
-              ))}
+              {order.items.map((line) => {
+                const favPayload = {
+                  id: line.itemId,
+                  itemId: line.itemId,
+                  orderId: order.id,
+                  vendorId: order.vendorId,
+                  vendorName: order.vendorName,
+                  name: line.name,
+                  price: line.price,
+                  qty: line.qty,
+                  sourceType: 'order',
+                }
+
+                return (
+                  <li
+                    key={line.itemId}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '0.75rem',
+                      padding: '0.35rem 0',
+                      borderBottom: '1px solid #eee',
+                    }}
+                  >
+                    <span>
+                      {line.name} × {line.qty}
+                    </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <span>RM {(line.price * line.qty).toFixed(2)}</span>
+                      <FavouriteButton
+                        item={favPayload}
+                        isFavourite={isFavourite(favPayload)}
+                        onToggle={toggleFavourite}
+                      />
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
             <p className="cart-total" style={{ marginTop: '0.5rem' }}>
               Total: RM {order.total.toFixed(2)}

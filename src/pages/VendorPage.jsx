@@ -57,6 +57,7 @@ function VendorPage() {
 
   const menuWithVendor = menu.map((item) => ({
     ...item,
+    vendorId: vendor.id ?? id,
     vendorName: vendor.name,
   }))
 

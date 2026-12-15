@@ -2,6 +2,9 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { CartProvider } from './context/CartProvider.jsx'
+import { useAuth } from './hooks/useAuth.js'
+import { useCart } from './hooks/useCart.js'
+import { FavouritesPage, useFavourites } from './features/favourites'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import { Loading } from './components/Status.jsx'
@@ -19,6 +22,33 @@ const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 // Feature: Surplus food share · owner 2427845
 const SurplusPage = lazy(() => import('./features/surplus/SurplusPage.jsx'))
+
+function FavouritesRouteView() {
+  const { user } = useAuth()
+  const cart = useCart()
+  const { favourites, toggleFavourite, clearFavourites } = useFavourites(user?.uid)
+
+  const handleAddToCart =
+    typeof cart?.addToCart === 'function'
+      ? (item) =>
+          cart.addToCart({
+            id: item.itemId || item.id,
+            vendorId: item.vendorId,
+            vendorName: item.vendorName,
+            name: item.name,
+            price: item.price ?? 0,
+          })
+      : undefined
+
+  return (
+    <FavouritesPage
+      favourites={favourites}
+      onToggleFavourite={toggleFavourite}
+      onClearFavourites={clearFavourites}
+      onAddToCart={handleAddToCart}
+    />
+  )
+}
 
 function App() {
   return (
@@ -38,6 +68,7 @@ function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="cart" element={<CartPage />} />
                   <Route path="orders" element={<OrdersPage />} />
+                  <Route path="favourites" element={<FavouritesRouteView />} />
                   <Route path="apply-vendor" element={<ApplyVendorPage />} />
                   <Route path="vendor-dashboard" element={<VendorDashboardPage />} />
                   <Route path="admin" element={<AdminPage />} />

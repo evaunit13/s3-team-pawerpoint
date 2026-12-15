@@ -5,7 +5,7 @@ import {
   removeFavouriteItem,
   setFavouriteItem,
   subscribeToFavourites,
-} from '../services/favourites.js'
+} from '../../services/favourites.js'
 
 const STORAGE_KEY_PREFIX = 'ce-favourites-'
 

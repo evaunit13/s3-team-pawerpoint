@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth.js'
 import { subscribeToMyOrders } from '../services/orders.js'
 import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import { FavouriteButton, useFavourites } from '../favourites'
+import { FavouriteButton, useFavourites } from '../features/favourites'
 import ReviewFormModal from '../features/reviews/ReviewFormModal.jsx'
 
 function OrdersPage() {

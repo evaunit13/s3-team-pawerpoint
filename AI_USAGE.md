@@ -10,3 +10,8 @@ Each member logs their own weekly AI usage under their matric number.
 ## 2425961
 
 - **Week 10**: Used Gemini to design and scaffold the `src/features/reviews` feature module (`reviewService.js`, `VendorReviews.jsx`, `ReviewFormModal.jsx`, and `reviews.css`), configure `localStorage` Stale-While-Revalidate offline caching, and write Firestore security rules for the `reviews` collection. Integrated components into `VendorPage.jsx` and `OrdersPage.jsx`, verified Firestore rule syntax, and tested locally using `npm run dev`.
+
+## 2424487
+
+- **Week 9:** Asked AI to double-check the `vendors.json` entry structure and matric prefix rules before submitting Ipan's Shop on `shop-2424487`. Verified the menu items, prices, and formatting myself to match the CampusEats schema.
+- **Week 10:** Asked AI for guidance on structuring the `favourites` Firestore service (`src/services/favourites.js`), `onSnapshot` hook cleanup, and wiring `FavouriteButton` into `OrdersPage.jsx` and `MenuItemCard.jsx`. Organized the module under `src/features/favourites`, updated it so users can save items and past orders across any vendor rather than a single shop, and tested the `/favourites` route and offline fallback myself.

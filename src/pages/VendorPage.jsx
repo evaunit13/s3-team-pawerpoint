@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router'
 import { subscribeToVendor, subscribeToMenu } from '../services/vendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import VendorReviews from '../features/reviews/VendorReviews.jsx'
 
 function VendorPage() {
   const { id } = useParams()
@@ -72,6 +73,7 @@ function VendorPage() {
       </div>
       <h3>Menu</h3>
       <MenuList items={menuWithVendor} />
+      <VendorReviews vendorId={id} />
     </section>
   )
 }

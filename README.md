@@ -18,6 +18,7 @@ Live: https://s3-team-pawerpoint.web.app
 | Surplus food share | Lets vendors list leftover food before closing so asnaf and students can claim it free or cheap | /vendor/:id, /surplus | surplus | Stale-While-Revalidate |
 | Favourites | Lets students save and quickly reopen favourite shops or menu items across sessions | `/favourites`, `/vendor/:id` | `users/{uid}/favourites` | Stale-While-Revalidate |
 | Vendor ratings & reviews | Lets students view stall ratings and rate completed orders | /vendor/:id, /orders | reviews | Stale-While-Revalidate |
+| Queue & wait time estimator | Helps students check active order counts, estimated prep wait times, and rush levels before ordering or heading to a stall | `/queue`, `/vendor/:id` | `orders` (`vendorId`, `status`), `vendors` | Stale-While-Revalidate |
 
 ## Run it
 1. git clone https://github.com/evaunit13/s3-team-pawerpoint.git && cd s3-team-pawerpoint

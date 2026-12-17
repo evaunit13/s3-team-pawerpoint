@@ -22,6 +22,8 @@ const SeedPage = lazy(() => import('./pages/SeedPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 // Feature: Surplus food share · owner 2427845
 const SurplusPage = lazy(() => import('./features/surplus/SurplusPage.jsx'))
+// Feature: Queue & wait time estimator · owner 2414587
+const QueuePage = lazy(() => import('./features/queue/QueuePage.jsx'))
 
 function FavouritesRouteView() {
   const { user } = useAuth()
@@ -61,6 +63,7 @@ function App() {
                 <Route index element={<HomePage />} />
                 <Route path="vendor/:id" element={<VendorPage />} />
                 <Route path="surplus" element={<SurplusPage />} />
+                <Route path="queue" element={<QueuePage />} />
                 <Route path="login" element={<LoginPage />} />
                 <Route path="register" element={<RegisterPage />} />
                 {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}

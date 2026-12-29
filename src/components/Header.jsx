@@ -22,6 +22,9 @@ function Header() {
         <NavLink to="/surplus" className="link">
           Surplus
         </NavLink>
+        <NavLink to="/queue" className="link">
+          Queue
+        </NavLink>
         <NavLink to="/orders" className="link">
           Orders
         </NavLink>

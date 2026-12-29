@@ -41,6 +41,7 @@ service cloud.firestore {
       allow update: if isAdmin();
     }
 
+    // ── Feature: queue · owner 2414587 ──
     match /orders/{orderId} {
       allow create: if signedIn()
         && request.resource.data.studentUid == request.auth.uid

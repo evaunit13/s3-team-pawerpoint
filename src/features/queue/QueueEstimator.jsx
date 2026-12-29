@@ -1,3 +1,5 @@
+// Feature: Queue & wait time estimator · owner 2414587
+// Live queue load and estimated prep wait time per vendor.
 import { useState } from 'react';
 import { computeQueueMetrics, useQueueEstimate } from './useQueueEstimate';
 

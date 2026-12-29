@@ -1,3 +1,5 @@
+// Feature: Queue & wait time estimator · owner 2414587
+// Live queue load and estimated prep wait time per vendor.
 import { useEffect, useMemo, useState } from 'react';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../../firebase';

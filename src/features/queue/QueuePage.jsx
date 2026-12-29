@@ -1,12 +1,16 @@
+// Feature: Queue & wait time estimator · owner 2414587
+// Live queue load and estimated prep wait time per vendor.
 import { useEffect, useState } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../firebase';
 import QueueEstimator from './QueueEstimator';
 
 const FALLBACK_VENDORS = [
-  { id: 'faiqs-kitchen', name: "Faiq's Kitchen" },
-  { id: 'richiamo-coffee', name: 'Richiamo Coffee' },
-  { id: 'ipans-shop', name: "Ipan's Shop" },
+  { id: '2414587-faiqs-kitchen', name: "Faiq's Kitchen" },
+  { id: '2428591-kafe-mahallah-iman', name: 'Kafe Mahallah IMAN' },
+  { id: '2427845-richiamo-coffee', name: 'Richiamo Coffee IIUM' },
+  { id: '2425961-kafe-joe', name: 'Kafe Joe the Star' },
+  { id: '2424487-ipans-shop', name: "Ipan's Shop" },
 ];
 
 export default function QueuePage() {

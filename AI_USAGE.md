@@ -15,3 +15,8 @@ Each member logs their own weekly AI usage under their matric number.
 
 - **Week 9:** Asked AI to double-check the `vendors.json` entry structure and matric prefix rules before submitting Ipan's Shop on `shop-2424487`. Verified the menu items, prices, and formatting myself to match the CampusEats schema.
 - **Week 10:** Asked AI for guidance on structuring the `favourites` Firestore service (`src/services/favourites.js`), `onSnapshot` hook cleanup, and wiring `FavouriteButton` into `OrdersPage.jsx` and `MenuItemCard.jsx`. Organized the module under `src/features/favourites`, updated it so users can save items and past orders across any vendor rather than a single shop, and tested the `/favourites` route and offline fallback myself.
+
+## 2414587
+
+- **Week 9**: Asked AI to verify the `vendors.json` schema and `2414587` matric ID prefix rules before opening my `shop-2414587` pull request. Checked the JSON commas, menu items, and availability flags for Faiq's Kitchen myself and ran `npm run dev`.
+- **Week 10–12**: Asked AI for guidance on scaffolding `src/features/queue` (`QueueEstimator.jsx`, `QueuePage.jsx`, `useQueueEstimate.js`, `index.js`), `onSnapshot` unsubscribe cleanup, and wiring `/queue` in `src/App.jsx`. Adjusted the active-order status filter and rush-load simulation myself, added `2414587` owner headers and Firestore rule/offline integration notes, and ran `npm run test` and `npm run build` before opening the PR.
